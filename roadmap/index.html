@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap arena fighter Nen</title>
+<meta name="claude:search" content="Feuille de route illustrée pour développer un arena fighter multijoueur inspiré d'un univers de manga à système d'aura, sur le modèle des fighters de fans sur Roblox. Phases de production en barres, maquettes SVG du HUD, de la roue des affinités, d'un kit de compétences et d'une arène. Style poster de manga, sable, encre et vermillon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3e6cf,#17110d);--ink:light-dark(#1b1410,#f3e6cf);--soft:light-dark(#5b4a3c,#c9b79c);
+--card:light-dark(#fff8ec,#221913);--line:light-dark(#d9c4a3,#3a2c22);
+--red:#e8432c;--jade:#1f8a70;--jadeL:#2fc79f;--sand:#f3e6cf;--night:#120d0a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Dela Gothic One","Arial Black",sans-serif;font-weight:400;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(26px,3.6vw,38px)}h3{font-size:20px}
+p{max-width:68ch;margin:0 0 1em}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+svg{display:block;width:100%;height:auto}
+.scroll{overflow-x:auto;display:flex;gap:8px;padding:12px max(5vw,16px);background:var(--night);position:sticky;top:0;z-index:5}
+.scroll a{flex:none;color:var(--sand);text-decoration:none;padding:10px 14px;border-radius:999px;border:1px solid #4a3a2e;font-size:14px}
+.scroll a:hover,.scroll a:focus-visible{background:var(--red);border-color:var(--red);outline:none}
+@media(max-width:900px){.scroll{position:static}}
+html{scroll-padding-top:72px}
+header.band{background:var(--night);color:var(--sand);padding-top:28px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.lead{font-size:18px;color:#e2d3ba}
+.facts{display:flex;flex-wrap:wrap;gap:22px;margin-top:20px}
+.facts b{display:block;font:400 30px/1 "Dela Gothic One",sans-serif;color:var(--red)}
+.facts span{font-size:14px;color:#c9b79c}
+.note{font-size:14px;color:var(--soft);border-left:3px solid var(--red);padding:6px 12px;margin-top:14px;max-width:70ch}
+header .note{color:#c9b79c}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+figcaption{padding:10px 14px;font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+/* gantt */
+.gantt{display:grid;gap:10px;margin-top:10px}
+.row{display:grid;grid-template-columns:minmax(120px,240px) minmax(0,1fr);gap:12px;align-items:center}
+.row .lbl{font-weight:700;font-size:15px}
+.row .lbl small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.track{position:relative;height:34px;background:light-dark(#ead8b9,#2a1f17);border-radius:8px}
+.bar{position:absolute;top:0;bottom:0;border-radius:8px;background:var(--jade);color:#fff;font-size:13px;display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden}
+.bar.k{background:var(--red)}
+.axis{display:grid;grid-template-columns:minmax(120px,240px) minmax(0,1fr);gap:12px;font-size:13px;color:var(--soft)}
+.axis div:last-child{display:flex;justify-content:space-between}
+@media(max-width:560px){.row,.axis{grid-template-columns:minmax(0,1fr)}.axis div:first-child{display:none}}
+/* phases */
+.phases{display:grid;gap:18px;margin-top:8px}
+.ph{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.ph .n{font:400 40px/1 "Dela Gothic One",sans-serif;color:var(--red)}
+.ph h3{margin-bottom:.2em}.ph .dur{color:var(--soft);font-size:14px;margin-bottom:8px}
+.ph ul{margin:0;padding-left:1.1em;columns:2 280px;column-gap:28px}.ph li{margin-bottom:4px;break-inside:avoid}
+.ph .done{margin-top:10px;font-size:14.5px;background:light-dark(#e6f4ee,#12261f);border-radius:8px;padding:8px 12px}
+.ph .done b{color:var(--jade)}
+@media(max-width:560px){.ph{grid-template-columns:minmax(0,1fr)}.ph .n{font-size:30px}}
+.dark{background:var(--night);color:var(--sand)}
+.dark figure{background:#1d1510;border-color:#3a2c22}.dark figcaption{color:#c9b79c;border-color:#3a2c22}
+.dark p{color:#e2d3ba}
+.dark .tbl{background:#1d1510;border-color:#3a2c22}.dark th,.dark td{border-color:#3a2c22;color:#f3e6cf}.dark th{color:#c9b79c}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft)}
+.risks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.risk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.risk b{color:var(--red)}
+pre{background:#120d0a;color:#f3e6cf;padding:16px;border-radius:12px;font-size:13.5px;line-height:1.5;overflow-x:auto}
+footer{font-size:14px;color:var(--soft)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="in hero">
+<div>
+<h1>Un arena fighter à base de Nen, en 9 mois</h1>
+<p class="lead">Feuille de route pour un jeu de combat multijoueur en arène sur Roblox, dans l'esprit des fighters JoJo de la plateforme : combos M1, kits de compétences à débloquer, arène libre et classée. Ici, le « Stand » devient le <b>Hatsu</b> : une capacité de Nen propre à chaque joueur.</p>
+<div class="facts">
+<div><b>7</b><span>phases</span></div>
+<div><b>~38</b><span>semaines</span></div>
+<div><b>6</b><span>affinités de Nen</span></div>
+<div><b>8</b><span>kits au lancement</span></div>
+</div>
+<p class="note">Toutes les images sont des maquettes originales : personnages, noms de capacités et décors inventés. Hypothèse : moteur Roblox (Luau), petite équipe de 2 à 4 personnes.</p>
+</div>
+<figure style="background:#0f0b08;border-color:#3a2c22">
+<svg viewBox="0 0 640 400" role="img" aria-label="Maquette d'un combat en arène : deux combattants originaux s'affrontent, auras visibles, avec l'interface de jeu">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a2e"/><stop offset="1" stop-color="#7a3b2a"/></linearGradient>
+<linearGradient id="flr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b98a5c"/><stop offset="1" stop-color="#6b4a30"/></linearGradient>
+<radialGradient id="auraG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#5dffc4" stop-opacity=".85"/><stop offset="1" stop-color="#5dffc4" stop-opacity="0"/></radialGradient>
+<radialGradient id="auraR" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff6a3d" stop-opacity=".85"/><stop offset="1" stop-color="#ff6a3d" stop-opacity="0"/></radialGradient>
+<radialGradient id="hit" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#ffe9a8"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="640" height="400" fill="url(#sky)"/>
+<!-- far tower -->
+<path d="M300 40 L340 40 L352 250 L288 250Z" fill="#3a2433" opacity=".7"/>
+<path d="M310 20 L330 20 L340 40 L300 40Z" fill="#4a2e3e" opacity=".7"/>
+<!-- tiers of arena -->
+<path d="M0 200 Q320 150 640 200 L640 250 L0 250Z" fill="#4d2f2a"/>
+<path d="M0 222 Q320 178 640 222 L640 262 L0 262Z" fill="#5e3a2e"/>
+<g fill="#2b1b1c" opacity=".8">
+<circle cx="60" cy="205" r="5"/><circle cx="90" cy="200" r="5"/><circle cx="130" cy="194" r="5"/><circle cx="170" cy="188" r="5"/><circle cx="470" cy="188" r="5"/><circle cx="510" cy="194" r="5"/><circle cx="550" cy="199" r="5"/><circle cx="590" cy="205" r="5"/>
+</g>
+<!-- floor -->
+<path d="M0 250 Q320 225 640 250 L640 400 L0 400Z" fill="url(#flr)"/>
+<ellipse cx="320" cy="320" rx="260" ry="52" fill="none" stroke="#e7c79a" stroke-width="2" opacity=".5"/>
+<path d="M120 300 L170 330 M480 300 L440 340" stroke="#5a3b25" stroke-width="3"/>
+<!-- fighter A (jade) -->
+<ellipse cx="200" cy="350" rx="50" ry="10" fill="#000" opacity=".3"/>
+<ellipse cx="205" cy="270" rx="95" ry="115" fill="url(#auraG)"/>
+<g>
+<path d="M190 345 L200 290 L214 290 L222 345 L210 345 L207 305 L202 345Z" fill="#1d2a3a"/>
+<path d="M182 230 Q206 218 228 232 L226 296 L186 296Z" fill="#1f8a70"/>
+<path d="M207 232 L226 236 L224 296 L208 296Z" fill="#146150"/>
+<path d="M228 238 L282 250 L280 262 L226 254Z" fill="#1f8a70"/>
+<circle cx="286" cy="256" r="11" fill="#e9b98d"/>
+<path d="M184 240 L166 278 L176 282 L192 250Z" fill="#146150"/>
+<circle cx="206" cy="212" r="19" fill="#e9b98d"/>
+<path d="M186 208 Q190 182 210 184 Q232 186 228 210 L222 200 L214 206 L206 196 L198 206 L190 200Z" fill="#1b1410"/>
+<path d="M214 214 L222 213" stroke="#1b1410" stroke-width="2.4"/>
+</g>
+<!-- fighter B (red) -->
+<ellipse cx="450" cy="352" rx="52" ry="10" fill="#000" opacity=".3"/>
+<ellipse cx="440" cy="272" rx="95" ry="115" fill="url(#auraR)"/>
+<g>
+<path d="M428 348 L436 292 L452 292 L462 348 L450 348 L444 308 L440 348Z" fill="#2a1a18"/>
+<path d="M420 232 Q444 220 466 234 L462 298 L424 298Z" fill="#c23a26"/>
+<path d="M444 232 L466 236 L462 298 L446 298Z" fill="#8e2a1c"/>
+<path d="M420 240 L376 262 L382 272 L426 252Z" fill="#c23a26"/>
+<rect x="352" y="258" width="30" height="16" rx="6" fill="#e0a77c" transform="rotate(-20 367 266)"/>
+<circle cx="444" cy="214" r="19" fill="#e0a77c"/>
+<path d="M424 214 Q422 186 446 188 Q470 190 466 216 Q470 200 456 196 Q440 192 432 204Z" fill="#e8e1d2"/>
+<path d="M430 218 L438 217" stroke="#1b1410" stroke-width="2.4"/>
+</g>
+<!-- clash -->
+<circle cx="322" cy="262" r="46" fill="url(#hit)"/>
+<g stroke="#fff3cf" stroke-width="3" stroke-linecap="round">
+<path d="M322 220 L322 200"/><path d="M352 236 L370 222"/><path d="M292 236 L274 222"/><path d="M356 286 L376 300"/><path d="M288 290 L270 304"/>
+</g>
+<!-- HUD -->
+<rect x="16" y="16" width="220" height="14" rx="4" fill="#00000088"/><rect x="18" y="18" width="160" height="10" rx="3" fill="#3ee08f"/>
+<rect x="16" y="34" width="180" height="9" rx="3" fill="#00000088"/><rect x="18" y="36" width="120" height="5" rx="2" fill="#7fd9ff"/>
+<text x="18" y="58" fill="#f3e6cf" font-size="12" font-family="sans-serif">Toi · Renforcement</text>
+<rect x="404" y="16" width="220" height="14" rx="4" fill="#00000088"/><rect x="464" y="18" width="158" height="10" rx="3" fill="#e8432c"/>
+<text x="622" y="58" fill="#f3e6cf" font-size="12" font-family="sans-serif" text-anchor="end">Rival · Émission</text>
+<text x="320" y="44" fill="#ffe9a8" font-size="26" font-family="Dela Gothic One,sans-serif" text-anchor="middle">7 HITS</text>
+<g font-family="sans-serif" font-size="12" fill="#f3e6cf" text-anchor="middle">
+<rect x="200" y="362" width="44" height="30" rx="6" fill="#000a" stroke="#3ee08f"/><text x="222" y="382">1</text>
+<rect x="250" y="362" width="44" height="30" rx="6" fill="#000a" stroke="#3ee08f"/><text x="272" y="382">2</text>
+<rect x="300" y="362" width="44" height="30" rx="6" fill="#000a" stroke="#666"/><text x="322" y="382" fill="#888">3</text>
+<rect x="350" y="362" width="44" height="30" rx="6" fill="#000a" stroke="#3ee08f"/><text x="372" y="382">4</text>
+<rect x="400" y="362" width="44" height="30" rx="6" fill="#e8432c" stroke="#ffe9a8"/><text x="422" y="382">G</text>
+</g>
+</svg>
+<figcaption>Aperçu : un M1 qui rencontre un projectile d'aura. Barre verte = vie, bleue = aura, « G » = capacité ultime prête.</figcaption>
+</figure>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#plan">Calendrier</a><a href="#phases">Phases</a><a href="#nen">Système Nen</a><a href="#kit">Kits</a><a href="#hud">Interface</a><a href="#arene">Arène</a><a href="#tech">Technique</a><a href="#risques">Risques</a>
+</nav>
+
+<section class="band" id="plan">
+<div class="in">
+<h2>Le combat d'abord, le contenu ensuite</h2>
+<p>Tout repose sur une règle : rien n'avance tant qu'un seul personnage n'est pas amusant à jouer en 1 contre 1. Les phases 1 et 2 (en rouge) sont celles qui décident si le jeu tient debout.</p>
+<div class="axis"><div></div><div><span>S1</span><span>S10</span><span>S20</span><span>S30</span><span>S38</span></div></div>
+<div class="gantt" id="gantt"></div>
+</div>
+</section>
+
+<section class="band" id="phases" style="padding-top:0">
+<div class="in">
+<h2>Sept phases, chacune avec sa preuve de fin</h2>
+<div class="phases" id="phlist"></div>
+</div>
+</section>
+
+<section class="band dark" id="nen">
+<div class="in grid2">
+<div>
+<h2>Le Nen remplace le Stand</h2>
+<p>Dans un fighter JoJo, le Stand est la « classe » du joueur. Ici, cette place est prise par deux couches : l'<b>affinité</b> (une des six, tirée au sort lors d'un rite d'éveil) et le <b>Hatsu</b> (le kit de compétences). Un Hatsu appartient à une affinité ; s'en équiper un d'une autre affinité est possible, mais avec un malus de puissance selon la distance sur la roue.</p>
+<p>Les techniques de base deviennent des mécaniques communes à tout le monde :</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Technique</th><th>Touche</th><th>Effet en jeu</th></tr></thead>
+<tbody id="techs"></tbody>
+</table></div>
+</div>
+<figure>
+<svg viewBox="-50 0 520 420" role="img" aria-label="Roue des six affinités et pourcentage d'efficacité d'un Hatsu selon la distance">
+<g id="wheel"></g>
+</svg>
+<figcaption>Exemple pour un joueur Renforcement : un Hatsu de son affinité est à 100 %, un voisin à 80 %, l'opposé à 40 %.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band" id="kit">
+<div class="in grid2">
+<figure>
+<svg viewBox="0 0 520 560" role="img" aria-label="Fiche d'un kit original, Orin, affinité Transformation, aura en verre">
+<rect width="520" height="560" fill="#1b1410"/>
+<rect x="0" y="0" width="520" height="190" fill="#2a1d16"/>
+<circle cx="110" cy="100" r="78" fill="#7fd9ff" opacity=".18"/>
+<g>
+<path d="M78 190 L92 140 L130 140 L142 190Z" fill="#3c4f63"/>
+<path d="M84 140 Q110 126 136 140 L136 176 L84 176Z" fill="#dbe7ef"/>
+<path d="M110 140 L136 140 L136 176 L112 176Z" fill="#b2c4d1"/>
+<circle cx="110" cy="104" r="26" fill="#d9a77e"/>
+<path d="M84 100 Q88 70 112 72 Q138 74 136 102 L128 88 L118 96 L108 84 L98 96 L90 88Z" fill="#6b3a6e"/>
+<path d="M150 150 L176 120 L182 128 L160 160Z" fill="#9fe8ff" stroke="#e8fbff"/>
+<path d="M172 116 L196 92 L202 98 L182 126Z" fill="#c8f4ff" stroke="#fff"/>
+</g>
+<text x="230" y="70" fill="#f3e6cf" font-family="Dela Gothic One,sans-serif" font-size="30">ORIN</text>
+<text x="230" y="98" fill="#7fd9ff" font-family="sans-serif" font-size="15">Transformation · aura en verre</text>
+<text x="230" y="126" fill="#c9b79c" font-family="sans-serif" font-size="13">Style : moyenne portée, saignement</text>
+<rect x="230" y="142" width="250" height="8" rx="4" fill="#3a2c22"/><rect x="230" y="142" width="180" height="8" rx="4" fill="#e8432c"/>
+<text x="230" y="168" fill="#c9b79c" font-family="sans-serif" font-size="12">Difficulté 7/10</text>
+<g id="moves" font-family="sans-serif"></g>
+</svg>
+<figcaption>Personnage original servant de gabarit : 5 compétences, 1 ultime, une passive.</figcaption>
+</figure>
+<div>
+<h2>Un kit = 5 touches, 1 ultime, 1 passive</h2>
+<p>Chaque Hatsu suit le même gabarit que les Stands : un jeu de M1 partagé, cinq compétences sur les touches, et une ultime chargée en infligeant et en subissant des dégâts. Ce gabarit sert de contrat entre design et code : un kit est un fichier de données, pas du code sur mesure.</p>
+<h3>Roster de lancement (8 kits, originaux)</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Kit</th><th>Affinité</th><th>Rôle</th></tr></thead>
+<tbody id="roster"></tbody>
+</table></div>
+<p class="note">Les noms et kits sont des propositions de départ, à remplacer par vos propres créations.</p>
+</div>
+</div>
+</section>
+
+<section class="band dark" id="hud">
+<div class="in">
+<h2>L'interface tient en quatre zones</h2>
+<p>Vie et aura en haut à gauche, combo au centre, barre de compétences en bas, cible verrouillée en haut à droite. L'aura est la ressource clé : chaque compétence en coûte, le Zetsu la régénère vite mais rend vulnérable.</p>
+<figure>
+<svg viewBox="0 0 960 420" role="img" aria-label="Maquette d'interface complète : vie, aura, combo, barre de compétences, cible, minicarte">
+<rect width="960" height="420" fill="#3b2a22"/>
+<rect y="250" width="960" height="170" fill="#6b4a30"/>
+<g opacity=".25" stroke="#f3e6cf"><path d="M0 300 L960 290 M0 350 L960 345 M120 250 L60 420 M480 250 L480 420 M840 250 L900 420"/></g>
+<!-- player stats -->
+<rect x="20" y="20" width="300" height="86" rx="10" fill="#000a"/>
+<text x="36" y="44" fill="#f3e6cf" font-family="sans-serif" font-size="14">Toi · niv. 24 · Renforcement</text>
+<rect x="36" y="54" width="268" height="14" rx="4" fill="#222"/><rect x="36" y="54" width="200" height="14" rx="4" fill="#3ee08f"/>
+<text x="300" y="66" fill="#fff" font-family="sans-serif" font-size="11" text-anchor="end">742 / 1000</text>
+<rect x="36" y="76" width="268" height="10" rx="4" fill="#222"/><rect x="36" y="76" width="150" height="10" rx="4" fill="#7fd9ff"/>
+<text x="36" y="100" fill="#7fd9ff" font-family="sans-serif" font-size="11">Aura 56 %  ·  Ten actif</text>
+<!-- target -->
+<rect x="640" y="20" width="300" height="60" rx="10" fill="#000a"/>
+<text x="656" y="44" fill="#f3e6cf" font-family="sans-serif" font-size="14">Cible : Sabe · Émission</text>
+<rect x="656" y="54" width="268" height="12" rx="4" fill="#222"/><rect x="656" y="54" width="90" height="12" rx="4" fill="#e8432c"/>
+<!-- combo -->
+<text x="480" y="150" fill="#ffe9a8" font-family="Dela Gothic One,sans-serif" font-size="56" text-anchor="middle">12</text>
+<text x="480" y="176" fill="#ffe9a8" font-family="sans-serif" font-size="16" text-anchor="middle">COMBO · garde brisée</text>
+<!-- crosshair figure -->
+<ellipse cx="480" cy="300" rx="40" ry="8" fill="#000" opacity=".3"/>
+<path d="M466 296 L472 250 L488 250 L494 296Z" fill="#1d2a3a"/>
+<path d="M462 206 Q480 196 498 208 L496 254 L464 254Z" fill="#1f8a70"/>
+<circle cx="480" cy="190" r="15" fill="#e9b98d"/>
+<!-- skill bar -->
+<g id="bar" font-family="sans-serif"></g>
+<!-- minimap -->
+<rect x="820" y="270" width="120" height="120" rx="60" fill="#000a" stroke="#f3e6cf55"/>
+<circle cx="880" cy="330" r="4" fill="#3ee08f"/><circle cx="905" cy="310" r="4" fill="#e8432c"/><circle cx="852" cy="352" r="4" fill="#e8432c"/>
+<text x="880" y="404" fill="#c9b79c" font-family="sans-serif" font-size="11" text-anchor="middle">Arène · 6 joueurs</text>
+<!-- kill feed -->
+<g font-family="sans-serif" font-size="12" fill="#f3e6cf">
+<rect x="20" y="130" width="230" height="24" rx="6" fill="#0007"/><text x="30" y="147">Kael ▸ Mira (ultime)</text>
+<rect x="20" y="160" width="230" height="24" rx="6" fill="#0007"/><text x="30" y="177">Toi ▸ Brask (série de 3)</text>
+</g>
+</svg>
+<figcaption>Les cases grises sont en recharge, la case rouge est l'ultime. Le compteur de combo passe au rouge quand la garde adverse casse.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band" id="arene">
+<div class="in grid2">
+<div>
+<h2>Une arène, trois modes</h2>
+<p>Le lancement se fait sur une seule carte : une tour-arène à étages, avec un ring central, des piliers destructibles pour casser les lignes de vue et des hauteurs pour les kits à distance. On ajoute des cartes seulement quand les modes tournent.</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Mode</th><th>Format</th><th>Pourquoi</th></tr></thead>
+<tbody id="modes"></tbody>
+</table></div>
+</div>
+<figure>
+<svg viewBox="0 0 460 460" role="img" aria-label="Plan vu du dessus de l'arène : ring central, piliers, gradins et zones d'apparition">
+<rect width="460" height="460" fill="#2a1d16"/>
+<circle cx="230" cy="230" r="210" fill="#5e3a2e"/>
+<circle cx="230" cy="230" r="170" fill="#b98a5c"/>
+<circle cx="230" cy="230" r="80" fill="#d1a473" stroke="#f3e6cf" stroke-width="3"/>
+<g fill="#6b4a30" stroke="#2a1d16" stroke-width="2">
+<rect x="120" y="120" width="26" height="26" rx="4"/><rect x="314" y="120" width="26" height="26" rx="4"/><rect x="120" y="314" width="26" height="26" rx="4"/><rect x="314" y="314" width="26" height="26" rx="4"/>
+</g>
+<g fill="#3ee08f"><circle cx="230" cy="78" r="9"/><circle cx="230" cy="382" r="9"/><circle cx="78" cy="230" r="9"/><circle cx="382" cy="230" r="9"/></g>
+<g fill="#e8432c"><path d="M60 80 l14 -8 l4 16Z"/><path d="M400 80 l-14 -8 l-4 16Z"/></g>
+<g font-family="sans-serif" font-size="13" fill="#f3e6cf" text-anchor="middle">
+<text x="230" y="234">Ring</text>
+<text x="133" y="112">Pilier</text>
+<text x="230" y="62">Apparition</text>
+<text x="230" y="452">Gradins (hauteurs)</text>
+<text x="70" y="64">Bonus d'aura</text>
+</g>
+</svg>
+<figcaption>Piliers destructibles en marron, zones d'apparition en vert, bonus d'aura temporaires en rouge.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band dark" id="tech">
+<div class="in grid2">
+<div>
+<h2>Le serveur décide des coups</h2>
+<p>Un arena fighter vit ou meurt sur ses touches qui « passent ». Le client joue l'animation tout de suite, le serveur valide le coup avec un retour en arrière de la position de la cible (environ 100 à 150 ms selon le ping) et applique les dégâts. Jamais l'inverse.</p>
+<ul>
+<li><b>Hitboxes</b> : volumes requêtés côté serveur (GetPartBoundsInBox), jamais .Touched.</li>
+<li><b>États</b> : une machine à états par joueur (libre, attaque, étourdi, garde, ragdoll) ; une compétence refuse de partir hors de « libre ».</li>
+<li><b>Kits en données</b> : un ModuleScript par Hatsu, qui décrit dégâts, coûts, recharges, frames.</li>
+<li><b>Anti-triche</b> : recharges et coûts vérifiés au serveur, vitesse de déplacement bornée, limites de débit sur les RemoteEvents.</li>
+<li><b>Sauvegarde</b> : DataStore avec session-locking (ProfileStore) pour ne jamais dupliquer d'objets.</li>
+</ul>
+</div>
+<div>
+<h3>Structure de projet suggérée</h3>
+<button id="cp" style="min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #4a3a2e;background:#2a1d16;color:#f3e6cf;font:inherit;cursor:pointer;margin-bottom:8px">Copier</button>
+<pre id="tree">ReplicatedStorage/
+  Kits/            -- 1 ModuleScript par Hatsu (données)
+    Orin.lua
+    Sabe.lua
+  Shared/
+    StateMachine.lua
+    Hitbox.lua     -- requêtes de volume + rollback
+    Config.lua     -- dégâts, frames, coûts d'aura
+ServerScriptService/
+  Combat/
+    CombatService.lua   -- valide et applique
+    NenService.lua      -- aura, Ten/Zetsu/Ren
+  Data/
+    ProfileService.lua  -- sauvegarde
+  Matchmaking/
+    RankedQueue.lua
+StarterPlayerScripts/
+  Input.client.lua      -- touches, buffer de combo
+  Effects.client.lua    -- VFX, hitstop, caméra
+  HUD.client.lua</pre>
+</div>
+</div>
+</section>
+
+<section class="band" id="risques">
+<div class="in">
+<h2>Quatre risques à régler avant d'écrire une ligne</h2>
+<div class="risks" id="risks"></div>
+</div>
+</section>
+
+<footer class="band" style="padding-top:0">
+<div class="in">Durées estimées pour une équipe de 2 à 4 personnes à temps partiel ; à ajuster après la phase 1, qui sert aussi à mesurer votre vitesse réelle.</div>
+</footer>
+
+<script>
+{
+const P=[
+{t:"Pré-production",s:0,w:3,k:0,d:"3 semaines",
+ l:["Document de design d'une page : boucle de jeu, modes, monétisation","Décision sur la propriété intellectuelle (voir risques)","Liste de références : vidéos de combos, timings de M1","Gabarit d'un kit (5 compétences + ultime + passive)","Choix des outils : Rojo + Git, ou Studio seul"],
+ f:"le gabarit de kit et les chiffres de base (vie, dégâts M1, coûts d'aura) sont écrits dans Config."},
+{t:"Prototype de combat",s:3,w:6,k:1,d:"6 semaines",
+ l:["Combo M1 en 4 coups + coup de finition","Garde, garde brisée, parade au bon timing","Dash avec recharge, saut, ragdoll","Hitstop, tremblement de caméra, sons d'impact","Hitboxes serveur avec rollback","Un seul personnage, sans aura"],
+ f:"deux testeurs jouent 20 minutes de 1 contre 1 et en redemandent."},
+{t:"Système Nen",s:9,w:5,k:1,d:"5 semaines",
+ l:["Barre d'aura, coûts et régénération","Ten, Zetsu, Ren, Gyo, Ko en mécaniques communes","Rite d'éveil : tirage de l'affinité","Roue des affinités et malus de compatibilité","Premier Hatsu complet (Orin) en données"],
+ f:"un Hatsu complet se joue de bout en bout, et changer un chiffre dans son module suffit à l'équilibrer."},
+{t:"Roster de lancement",s:14,w:9,k:0,d:"9 semaines",
+ l:["7 Hatsu supplémentaires, un par semaine environ","Animations : 12 à 15 par kit","VFX par affinité (une couleur, une forme)","Ultimes avec caméra cinématique courte","Passe d'équilibrage chaque vendredi"],
+ f:"les 8 kits ont chacun un taux de victoire entre 45 et 55 % en test interne."},
+{t:"Arène et modes",s:20,w:6,k:0,d:"6 semaines (en parallèle)",
+ l:["Carte de la tour-arène, piliers destructibles","Arène libre (jusqu'à 12 joueurs)","1 contre 1 classé avec ELO et rangs","Mode Examen : vagues de PNJ + boss","Lobby, salle d'entraînement avec mannequin"],
+ f:"une file classée trouve un match en moins de 60 secondes avec 30 joueurs en ligne."},
+{t:"Progression et économie",s:26,w:5,k:0,d:"5 semaines",
+ l:["Niveaux, points de stats (vie, aura, force)","Objets de relance d'affinité et de Hatsu","Quêtes quotidiennes, pass saisonnier","Boutique Robux : cosmétiques, auras, emplacements","Sauvegarde verrouillée par session"],
+ f:"un nouveau joueur obtient son premier Hatsu en moins de 15 minutes sans payer."},
+{t:"Bêta, lancement, live",s:31,w:7,k:0,d:"7 semaines puis continu",
+ l:["Bêta fermée (Discord) : 50 à 200 joueurs","Correctifs réseau et anti-triche","Tutoriel interactif de 3 minutes","Lancement public + événement de 2 semaines","Ensuite : 1 nouveau Hatsu toutes les 2 à 3 semaines"],
+ f:"rétention au jour 1 au-dessus de 25 % sur la bêta."}];
+const T=38;
+document.getElementById('gantt').innerHTML=P.map(p=>`<div class="row"><div class="lbl">${p.t}<small>${p.d}</small></div><div class="track"><div class="bar${p.k?' k':''}" style="left:${p.s/T*100}%;width:${p.w/T*100}%">S${p.s+1}–${p.s+p.w}</div></div></div>`).join('');
+document.getElementById('phlist').innerHTML=P.map((p,i)=>`<div class="ph"><div class="n">${i}</div><div><h3>${p.t}</h3><div class="dur">${p.d} · semaines ${p.s+1} à ${p.s+p.w}</div><ul>${p.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="done"><b>Terminé quand</b> ${p.f}</div></div></div>`).join('');
+
+const TE=[["Ten","passif","Réduit les dégâts subis de 15 %, coûte un filet d'aura"],["Zetsu","Z (maintenu)","Régénère l'aura ×3, mais dégâts subis ×1,5 ; invisible sur la minicarte"],["Ren","R","3 s : dégâts +20 %, consomme l'aura vite"],["Gyo","E","Révèle les pièges et projectiles cachés pendant 4 s"],["Ko","Clic droit + M1","Coup chargé qui brise la garde, vide 40 % d'aura"]];
+document.getElementById('techs').innerHTML=TE.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+const A=["Renforcement","Émission","Manipulation","Spécialisation","Matérialisation","Transformation"];
+const C=["#e8432c","#f29b38","#e7d35a","#b06ad8","#5aa6e8","#3ee08f"];
+const pct=[100,80,60,40,60,80];
+let w='';const cx=210,cy=210,R=140;
+const pts=A.map((_,i)=>{const a=-Math.PI/2+i*Math.PI/3;return[cx+R*Math.cos(a),cy+R*Math.sin(a)]});
+w+=`<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#4a3a2e" stroke-width="2"/>`;
+pts.forEach((p,i)=>{w+=`<line x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}" stroke="#3a2c22"/>`});
+const inner=pts.map((p,i)=>[cx+(p[0]-cx)*pct[i]/100,cy+(p[1]-cy)*pct[i]/100]);
+w+=`<polygon points="${inner.map(p=>p.join(',')).join(' ')}" fill="#e8432c33" stroke="#e8432c" stroke-width="2"/>`;
+pts.forEach((p,i)=>{const lx=cx+(p[0]-cx)*1.32,ly=cy+(p[1]-cy)*1.32;
+w+=`<circle cx="${p[0]}" cy="${p[1]}" r="22" fill="${C[i]}"/><text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" font-size="14" font-family="sans-serif" fill="#120d0a" font-weight="700">${pct[i]}%</text><text x="${lx}" y="${ly+5}" text-anchor="middle" font-size="14" font-family="sans-serif" fill="#f3e6cf">${A[i]}</text>`});
+document.getElementById('wheel').innerHTML=w;
+
+const M=[["M1","Éclats","4 coups, le 4e projette des tessons",""],["1","Lame de verre","Coupe frontale, saignement 3 s","12 s"],["2","Miroir","Renvoie le prochain projectile","18 s"],["3","Pluie d'éclats","Zone au sol, ralentit","20 s"],["4","Pas fracturé","Dash qui laisse une traînée coupante","10 s"],["5","Prison de cristal","Enferme la cible 1,2 s","26 s"],["G","Cathédrale","Ultime : arène de verre, dégâts ×1,4 à l'intérieur","jauge"]];
+document.getElementById('moves').innerHTML=M.map((m,i)=>{const y=212+i*48;const g=m[0]=='G';return `<rect x="24" y="${y}" width="472" height="40" rx="8" fill="${g?'#3a1712':'#241a14'}" stroke="${g?'#e8432c':'#3a2c22'}"/><rect x="32" y="${y+6}" width="28" height="28" rx="6" fill="${g?'#e8432c':'#7fd9ff'}"/><text x="46" y="${y+25}" text-anchor="middle" font-size="14" font-weight="700" fill="#120d0a">${m[0]}</text><text x="72" y="${y+18}" font-size="14" font-weight="700" fill="#f3e6cf">${m[1]}</text><text x="72" y="${y+34}" font-size="12" fill="#c9b79c">${m[2]}</text><text x="486" y="${y+25}" text-anchor="end" font-size="12" fill="#c9b79c">${m[3]}</text>`}).join('')+`<text x="24" y="552" font-size="13" fill="#c9b79c">Passive : chaque coup réussi ajoute un éclat (max 5) au prochain M1.</text>`;
+
+const RO=[["Orin","Transformation","Moyenne portée, saignement"],["Sabe","Émission","Zone, projectiles en essaim"],["Brask","Renforcement","Corps à corps, briseur de garde"],["Mira","Manipulation","Contrôle : prend la main sur les PNJ et objets"],["Kael","Matérialisation","Invoque des armes à durée limitée"],["Tova","Émission","Sniper, pièges à distance"],["Ilun","Spécialisation","Copie la dernière compétence subie"],["Dorr","Renforcement","Tank, armure d'aura"]];
+document.getElementById('roster').innerHTML=RO.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+const MO=[["Arène libre","12 joueurs, sans fin","Boucle principale, gain d'expérience"],["Classé","1 contre 1, au meilleur des 3","Rétention des joueurs compétitifs"],["Examen","Coop 1 à 4, vagues + boss","Accueil des nouveaux, récompenses de relance"]];
+document.getElementById('modes').innerHTML=MO.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+const K=[["Droits d'auteur","Un jeu qui utilise les noms, personnages et visuels d'un manga existant peut être retiré sur simple plainte, et la monétisation aggrave le risque. Deux voies : garder le projet non commercial en l'assumant, ou créer un univers original « à aura » et ne garder que l'esprit des mécaniques."],["Périmètre","8 kits, c'est déjà beaucoup d'animations. Si la phase 1 déborde de plus de 2 semaines, lancer avec 5 kits."],["Latence","Les joueurs Roblox ont des pings très variés. Tester dès la phase 1 avec un ping simulé de 200 ms."],["Monétisation","Les tirages payants d'affinité sont mal vus et encadrés dans plusieurs pays. Vendre du cosmétique et des emplacements, pas de la puissance."]];
+document.getElementById('risks').innerHTML=K.map(r=>`<div class="risk"><h3><b>${r[0]}</b></h3><p>${r[1]}</p></div>`).join('');
+
+const BS=[["M1",0,0],["1",0,0],["2",1,"6"],["3",0,0],["4",1,"3"],["5",0,0],["G",2,0]];
+document.getElementById('bar').innerHTML=BS.map((b,i)=>{const x=480-BS.length*34+i*68;const c=b[1]==2?'#e8432c':b[1]?'#555':'#3ee08f';return `<rect x="${x}" y="340" width="60" height="60" rx="10" fill="#000b" stroke="${c}" stroke-width="2"/>${b[1]==1?`<rect x="${x}" y="340" width="60" height="36" rx="10" fill="#0008"/>`:''}<text x="${x+30}" y="${b[1]==1?378:376}" text-anchor="middle" font-size="${b[1]==1?20:18}" font-weight="700" fill="${b[1]==1?'#bbb':'#f3e6cf'}">${b[1]==1?b[2]:b[0]}</text><text x="${x+30}" y="394" text-anchor="middle" font-size="11" fill="#c9b79c">${b[1]==1?b[0]:['Éclats','Lame','Miroir','Pluie','Pas','Prison','Ultime'][i]}</text>`}).join('');
+
+document.getElementById('cp').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(document.getElementById('tree').textContent);e.target.textContent='Copié'}catch(_){e.target.textContent='Copie refusée'}});
+}
+</script>
+</body>
+</html>
